@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # ---------- Stage 2: serve the static bundle with nginx ----------
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 # Run as a non-root user (nginx-unprivileged style, but on the stock image).
 # /var/run is a symlink to /run on Alpine; chown the real target explicitly.
