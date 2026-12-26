@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: shopeasy-react-store
+    runtime: docker
+    repo: https://github.com/Aqsakhaan913/ecommerce-store
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"

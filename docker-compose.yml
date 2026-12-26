@@ -1,0 +1,30 @@
+services:
+  web:
+    # In CI/CD, deploy.sh sets IMAGE_REF to the exact pushed digest
+    # (ghcr.io/org/repo@sha256:...). Locally, it just falls back to
+    # building from the Dockerfile in this directory.
+    image: ${IMAGE_REF:-shopeasy-react-store:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
